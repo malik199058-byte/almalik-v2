@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<title>مالك لإدارة النقليات</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;margin:0;color:#fff;background:var(--bg,#0B2E1F)}
+:root{--bg:#0B2E1F;--gold:#FFD700;--card:#123D2A}
+body.blue{--bg:#0A2540;--gold:#00C2FF;--card:#123A5A}
+body.black{--bg:#111;--gold:#FF7A00;--card:#222}
+header{background:var(--card);padding:0 0 15px;text-align:center;border-bottom:3px solid var(--gold)}
+#cover{width:100%;height:160px;object-fit:cover;display:none}
+#logoImg{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:none;margin-top:-40px;background:#fff}
+header h1{margin:5px 0 0;color:var(--gold);font-size:28px}
+.top{display:flex;gap:10px;padding:12px}
+.stat{flex:1;background:var(--card);border:1px solid var(--gold);border-radius:15px;padding:12px;text-align:center}
+.stat b{font-size:22px;color:var(--gold);display:block}
+.box{background:#fff;color:#222;margin:12px;padding:16px;border-radius:18px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #ccc;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin:5px 0}
+.btnGold{background:var(--gold);color:#000}
+.btnGreen{background:var(--card);color:#fff}
+.btnRed{background:#c00;color:#fff}
+.btnGrey{background:#666;color:#fff}
+.card{background:#fff;color:#222;border-radius:16px;margin:10px 12px;padding:14px;border-right:6px solid var(--gold)}
+.card img{width:100%;border-radius:12px;margin-top:8px}
+.badge{background:#FFF3CD;padding:4px 10px;border-radius:20px;font-size:13px}
+.tag{background:var(--card);color:var(--gold);padding:4px 10px;border-radius:20px;font-size:13px}
+.themeBtn{flex:1;padding:12px}
+</style>
+</head>
+<body>
+<header>
+<img id="cover" src="">
+<img id="logoImg" src="">
+<h1 id="appName">🚛 مالك</h1>
+<p>لإدارة النقليات - الرطبة</p><small id="roleTxt">سجل دخول</small>
+</header>
+<div id="loginBox" class="box">
+<h3 style="text-align:center">🔐 دخول التطبيق</h3>
+<button class="btnGreen" onclick="loginDriver()">دخول كـ سايق 🚛</button><br><br>
+<hr><p style="text-align:center">للمدير فقط</p>
+<input id="adminPass" type="password" placeholder="كلمة سر المدير - malik">
+<button class="btnGold" onclick="loginAdmin()">دخول كـ مدير 👑</button>
+</div>
+<div id="app" style="display:none">
+<div class="top">
+<div class="stat"><b id="count">0</b>إجمالي الأعطال</div>
+<div class="stat"><b id="count2">0</b>شاحنات</div>
+<div class="stat"><b>الرطبة</b>المركز</div>
+</div>
+<div id="settingsBox" class="box" style="display:none;border:2px solid #C9A227">
+<h3>⚙️ لوحة تحكم المدير - تغيير الواجهة</h3>
+<p>اسم التطبيق:</p>
+<input id="newName" placeholder="مثال: مالك لإدارة النقليات">
+<button class="btnGold" onclick="changeName()">تغيير الاسم</button>
+<p>لون الواجهة:</p>
+<div style="display:flex;gap:8px">
+<button class="themeBtn" style="background:#0B2E1F;color:#FFD
